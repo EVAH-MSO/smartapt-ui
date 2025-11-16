@@ -1,0 +1,74 @@
+<!-- NAVBAR -->
+<nav style="background:#f8f9fa; padding:1rem; display:flex; gap:1rem; align-items:center;">
+
+<a *ngIf="!auth.isLoggedIn()" routerLink="/login" style="font-weight:bold;">Login</a>
+
+  <!-- Tenant links if logged in and NOT admin -->
+  <ng-container *ngIf="auth.isLoggedIn() && !auth.isTenant()">
+    <a routerLink="/tenant" style="font-weight:bold;">Dashboard</a>
+    <a routerLink="/tenant/bills">Bills</a>
+    <a routerLink="/tenant/payments">Payments</a>
+    <a routerLink="/tenant/issues">Issues</a>
+  </ng-container>
+
+<button *ngIf="auth.isLoggedIn()" (click)="logout()" >Logout</button>
+</nav>
+
+<hr />
+<router-outlet></router-outlet>
+<!-- DASHBOARD CONTENT -->
+<h2>Tenant Dashboard</h2>
+<p>Welcome, {{ auth.getUser()?.name }}</p>
+
+<!-- BILLS -->
+<section>
+  <h3>Your Bills</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Description</th><th>Amount</th><th>Due</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of bills">
+        <td>{{ b.id }}</td>
+        <td>{{ b.description }}</td>
+        <td>{{ b.amount }}</td>
+        <td>{{ b.dueDate }}</td>
+        <td>{{ b.status }}</td>
+        <td>
+          <button *ngIf="b.status==='unpaid'" (click)="payBill(b)">Pay</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr />
+
+<!-- ISSUES -->
+<section>
+  <h3>Submit an Issue</h3>
+  <form (ngSubmit)="submitIssue()">
+    <label for="subject">Subject</label>
+    <input id="subject" [(ngModel)]="newIssue.subject" name="subject" required />
+
+    <label for="message">Message</label>
+    <textarea id="message" [(ngModel)]="newIssue.message" name="message" required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <h3>Your Issues</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Subject</th><th>Message</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let i of issues">
+        <td>{{ i.id }}</td>
+        <td>{{ i.subject }}</td>
+        <td>{{ i.message }}</td>
+        <td>{{ i.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

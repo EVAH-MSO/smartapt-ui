@@ -1,0 +1,36 @@
+<h2>Tenants</h2>
+
+<form class="form-tenants" (ngSubmit)="addTenant()">
+  <label for="fullName">Full Name</label>
+  <input id="fullName" [(ngModel)]="newTenant.fullName" name="fullName" required />
+
+  <label for="email">Email</label>
+  <input id="email" type="email" [(ngModel)]="newTenant.email" name="email" required />
+
+  <button type="submit">Add Tenant</button>
+</form>
+
+<table class="table-tenants">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let t of tenants">
+      <td>{{ t.id }}</td>
+      <td *ngIf="editTenantId !== t.id">{{ t.fullName }}</td>
+      <td *ngIf="editTenantId === t.id">
+        <input [(ngModel)]="editTenant.fullName" name="editFullName{{t.id}}" required />
+      </td>
+      <td *ngIf="editTenantId !== t.id">{{ t.email }}</td>
+      <td *ngIf="editTenantId === t.id">
+        <input [(ngModel)]="editTenant.email" name="editEmail{{t.id}}" type="email" required />
+      </td>
+      <td>
+        <button *ngIf="editTenantId !== t.id" (click)="startEditTenant(t)">Edit</button>
+        <button *ngIf="editTenantId === t.id" (click)="updateTenant()">Save</button>
+        <button *ngIf="editTenantId === t.id" (click)="cancelEditTenant()">Cancel</button>
+        <button (click)="deleteTenant(t)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

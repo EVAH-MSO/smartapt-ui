@@ -1,0 +1,35 @@
+<h2>Payments</h2>
+
+<form class="form-payments" (ngSubmit)="addPayment()">
+  <label for="tenantId">Tenant ID</label>
+  <input id="tenantId" type="number" [(ngModel)]="newPayment.tenantId" name="tenantId" required />
+
+  <label for="amount">Amount</label>
+  <input id="amount" type="number" [(ngModel)]="newPayment.amount" name="amount" required />
+
+  <label for="date">Date</label>
+  <input id="date" type="date" [(ngModel)]="newPayment.date" name="date" required />
+
+  <button type="submit">Add Payment</button>
+</form>
+
+<table class="table-payments">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tenant ID</th>
+      <th>Amount</th>
+      <th>Date</th>
+      <th>Bill ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of payments">
+      <td>{{ p.id }}</td>
+      <td>{{ p.tenantId }}</td>
+      <td>{{ p.amount }}</td>
+      <td>{{ p.date }}</td>
+      <td>{{ p.billId || 'N/A' }}</td>
+    </tr>
+  </tbody>
+</table>

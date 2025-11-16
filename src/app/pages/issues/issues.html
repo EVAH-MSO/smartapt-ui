@@ -1,0 +1,39 @@
+<h2>Issues</h2>
+
+<form class="form-issues" (ngSubmit)="submitIssue()">
+  <label for="tenantId">Tenant ID</label>
+  <input id="tenantId" type="number" [(ngModel)]="newIssue.tenantId" name="tenantId" required />
+
+  <label for="subject">Subject</label>
+  <input id="subject" [(ngModel)]="newIssue.subject" name="subject" required />
+
+  <label for="message">Message</label>
+  <textarea id="message" [(ngModel)]="newIssue.message" name="message" required></textarea>
+
+  <button type="submit">Submit</button>
+</form>
+
+<table class="table-issues">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tenant ID</th>
+      <th>Subject</th>
+      <th>Message</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let i of issues" [class.resolved]="i.status==='resolved'">
+      <td>{{ i.id }}</td>
+      <td>{{ i.tenantId }}</td>
+      <td>{{ i.subject }}</td>
+      <td>{{ i.message }}</td>
+      <td>{{ i.status }}</td>
+      <td>
+        <button *ngIf="i.status==='open'" (click)="resolveIssue(i)">Resolve</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

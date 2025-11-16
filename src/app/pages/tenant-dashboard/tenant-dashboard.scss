@@ -1,0 +1,15 @@
+
+h2, h3 { color: #28a745; margin-top: 1rem; }
+
+section { margin-bottom: 2rem; }
+
+form { display: flex; flex-direction: column; max-width: 400px; margin-bottom: 1rem; }
+label { margin-top: 0.5rem; font-weight: bold; }
+input, textarea { padding: 0.5rem; margin-bottom: 0.5rem; border-radius: 5px; border: 1px solid #ccc; }
+
+button { margin: 0.2rem; padding: 0.4rem 0.7rem; border-radius: 5px; border: none; cursor: pointer; }
+button:hover { opacity: 0.85; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+th { background-color: #f0f0f0; }

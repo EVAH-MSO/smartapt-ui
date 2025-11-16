@@ -1,0 +1,132 @@
+<!-- NAVBAR -->
+<nav *ngIf="auth.isLoggedIn() && auth.isAdmin()" >
+  <a routerLink="/admin" >Dashboard</a>
+  <a routerLink="/admin/register-tenant">Register Tenant</a>
+  <a routerLink="/admin/bills">Bills</a>
+  <a routerLink="/admin/payments">Payments</a>
+  <a routerLink="/admin/issues">Issues</a>
+  <button (click)="logout()" >Logout</button>
+</nav>
+
+<hr />
+<router-outlet></router-outlet>
+
+<!-- DASHBOARD CONTENT -->
+<h2>Admin Dashboard</h2>
+<p>Welcome, Admin!</p>
+
+<!-- TENANTS -->
+<section>
+  <h3>Tenants</h3>
+  <form (ngSubmit)="addTenant()">
+    <label for="fullName">Full Name</label>
+    <input id="fullName" [(ngModel)]="newTenant.fullName" name="fullName" required />
+
+    <label for="email">Email</label>
+    <input id="email" type="email" [(ngModel)]="newTenant.email" name="email" required />
+
+    <button type="submit">Add Tenant</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tenants">
+        <td>{{ t.id }}</td>
+
+        <td *ngIf="editTenantId !== t.id">{{ t.fullName }}</td>
+        <td *ngIf="editTenantId === t.id">
+          <input [(ngModel)]="editTenant.fullName" name="editFullName{{t.id}}" required />
+        </td>
+
+        <td *ngIf="editTenantId !== t.id">{{ t.email }}</td>
+        <td *ngIf="editTenantId === t.id">
+          <input [(ngModel)]="editTenant.email" name="editEmail{{t.id}}" type="email" required />
+        </td>
+
+        <td>
+          <button *ngIf="editTenantId !== t.id" (click)="startEditTenant(t)">Edit</button>
+          <button *ngIf="editTenantId === t.id" (click)="updateTenant()">Save</button>
+          <button *ngIf="editTenantId === t.id" (click)="cancelEditTenant()">Cancel</button>
+          <button (click)="deleteTenant(t)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr />
+
+<!-- BILLS -->
+<section>
+  <h3>Bills</h3>
+  <form (ngSubmit)="addBill()">
+    <label for="tenantBill">Tenant ID</label>
+    <input id="tenantBill" type="number" [(ngModel)]="newBill.tenantId" name="tenantId" required />
+
+    <label for="descBill">Description</label>
+    <input id="descBill" [(ngModel)]="newBill.description" name="description" required />
+
+    <label for="amountBill">Amount</label>
+    <input id="amountBill" type="number" [(ngModel)]="newBill.amount" name="amount" required />
+
+    <label for="dueBill">Due Date</label>
+    <input id="dueBill" type="date" [(ngModel)]="newBill.dueDate" name="dueDate" required />
+
+    <button type="submit">Add Bill</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Tenant ID</th><th>Description</th><th>Amount</th><th>Due</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of bills">
+        <td>{{ b.id }}</td>
+        <td>{{ b.tenantId }}</td>
+
+        <td *ngIf="editBillId !== b.id">{{ b.description }}</td>
+        <td *ngIf="editBillId === b.id"><input [(ngModel)]="editBill.description" name="editDesc{{b.id}}" required /></td>
+
+        <td *ngIf="editBillId !== b.id">{{ b.amount }}</td>
+        <td *ngIf="editBillId === b.id"><input [(ngModel)]="editBill.amount" name="editAmount{{b.id}}" type="number" required /></td>
+
+        <td>{{ b.dueDate }}</td>
+        <td>{{ b.status }}</td>
+
+        <td>
+          <button *ngIf="editBillId !== b.id" (click)="startEditBill(b)">Edit</button>
+          <button *ngIf="editBillId === b.id" (click)="updateBill()">Save</button>
+          <button *ngIf="editBillId === b.id" (click)="cancelEditBill()">Cancel</button>
+          <button (click)="deleteBill(b)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr />
+
+<!-- ISSUES -->
+<section>
+  <h3>Tenant Issues</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Tenant ID</th><th>Subject</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let i of issues">
+        <td>{{ i.id }}</td>
+        <td>{{ i.tenantId }}</td>
+        <td>{{ i.subject }}</td>
+        <td>{{ i.message }}</td>
+        <td>{{ i.status }}</td>
+        <td>
+          <button *ngIf="i.status==='open'" (click)="resolveIssue(i)">Resolve</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

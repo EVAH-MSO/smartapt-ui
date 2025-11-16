@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { ApiService } from './api.service';
 import { tap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-
 export interface LoginResponse {
   token: string;
   role: string;
@@ -44,5 +43,19 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return !!this.getToken();
+  }
+
+  getUser() {
+    const userJson = localStorage.getItem(this.userKey);
+    return userJson ? JSON.parse(userJson) : null;
+  }
+
+  // ✅ Role checks
+  isAdmin(): boolean {
+    return this.getRole() === 'admin';
+  }
+
+  isTenant(): boolean {
+    return this.getRole() === 'tenant';
   }
 }

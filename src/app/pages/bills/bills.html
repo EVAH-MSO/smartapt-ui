@@ -1,0 +1,29 @@
+<h2>Bills</h2>
+
+<table class="table-bills">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tenant ID</th>
+      <th>Description</th>
+      <th>Amount</th>
+      <th>Due</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let b of bills" [class.paid]="b.status==='paid'">
+      <td>{{ b.id }}</td>
+      <td>{{ b.tenantId || 'N/A' }}</td>
+      <td>{{ b.description }}</td>
+      <td>{{ b.amount }}</td>
+      <td>{{ b.dueDate }}</td>
+      <td>{{ b.status }}</td>
+      <td>
+        <button *ngIf="b.status==='unpaid'" (click)="markAsPaid(b)">Pay</button>
+        <button (click)="deleteBill(b)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
